@@ -28,18 +28,22 @@ public class EmployeeService {
     }
 
     //Update employee by id
-    public Employee updateEmployee(Long id,Employee employee){
-        Employee employee1 = employeeRepo.findById(id).orElse(null);
+    public Employee updateEmployee(Long id, Employee employee){
+        Employee existingEmployee = employeeRepo.findById(id).orElse(null);
 
-        if(employee1 != null){
-        employee1.setName(employee.getName());
-        employee1.setEmail(employee.getEmail());
-        employee1.setDepartment(employee.getDepartment());
-        employee1.setPhoneNumber(employee.getPhoneNumber());
-        employee1.setDob(employee.getDob());
+        if(existingEmployee == null){
+            return null; // or throw exception
         }
-        return employeeRepo.save(employee1);
+
+        existingEmployee.setName(employee.getName());
+        existingEmployee.setEmail(employee.getEmail());
+        existingEmployee.setDepartment(employee.getDepartment());
+        existingEmployee.setPhoneNumber(employee.getPhoneNumber());
+        existingEmployee.setDob(employee.getDob());
+
+        return employeeRepo.save(existingEmployee);
     }
+
 
     //delete employee by id
     public void deleteEmployeeById(Long id){
